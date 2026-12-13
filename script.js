@@ -37,24 +37,15 @@ document.querySelectorAll('.nav-link').forEach(link => {
 
 // Animated text for hero section
 function animateHeroText() {
-    const heroTitle = document.getElementById('heroTitle');
-    const texts = ['Hello, I\'m', 'Raed Ghanim'];
-
-    texts.forEach((text, textIndex) => {
-        const line = document.createElement('div');
-        heroTitle.appendChild(line);
-
-        const chars = text.split('');
-        chars.forEach((char, charIndex) => {
+    document.querySelectorAll('.hero-line').forEach((line, lineIndex) => {
+        const letters = Array.from(line.textContent, (letter, letterIndex) => {
             const span = document.createElement('span');
-            span.textContent = char === ' ' ? '\u00A0' : char;
-            span.style.animationDelay = `${(textIndex * 0.3) + (charIndex * 0.03)}s`;
-            line.appendChild(span);
+            span.className = 'hero-letter';
+            span.textContent = letter;
+            span.style.animationDelay = `${lineIndex * 0.3 + letterIndex * 0.03}s`;
+            return span;
         });
-
-        if (textIndex < texts.length - 1) {
-            heroTitle.appendChild(document.createElement('br'));
-        }
+        line.replaceChildren(...letters);
     });
 }
 
